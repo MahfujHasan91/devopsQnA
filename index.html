@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Q&A — Mahfuj Hasan · BA Systems</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0f11;--surface:#16181c;--surface2:#1e2025;--border:#2a2d35;
+  --text:#e8eaed;--muted:#8b9099;--accent:#6c63ff;--accent2:#00d4aa;
+  --warn:#f59e0b;--danger:#ef4444;--green:#22c55e;
+  --font:'IBM Plex Sans',sans-serif;--mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+
+/* Layout */
+.layout{display:flex;min-height:100vh}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:1.5rem 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.main{flex:1;padding:2rem 2.5rem;max-width:860px}
+
+/* Sidebar */
+.sidebar-brand{padding:0 1.25rem 1.25rem;border-bottom:1px solid var(--border);margin-bottom:1rem}
+.brand-title{font-size:13px;font-weight:600;color:var(--text);letter-spacing:.03em}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:2px;font-family:var(--mono)}
+.nav-label{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:0 1.25rem;margin:1rem 0 .4rem}
+.nav-item{display:flex;align-items:center;justify-content:space-between;padding:7px 1.25rem;cursor:pointer;border-left:2px solid transparent;transition:all .15s;color:var(--muted);font-size:13px}
+.nav-item:hover{color:var(--text);background:var(--surface2)}
+.nav-item.active{color:var(--accent);border-left-color:var(--accent);background:rgba(108,99,255,.08)}
+.nav-count{font-family:var(--mono);font-size:11px;background:var(--surface2);padding:1px 6px;border-radius:10px;color:var(--muted)}
+.nav-item.active .nav-count{background:rgba(108,99,255,.2);color:var(--accent)}
+
+/* Search */
+.search-wrap{padding:0 1rem .75rem;border-bottom:1px solid var(--border);margin-bottom:.5rem}
+.search-input{width:100%;padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font);font-size:13px;outline:none}
+.search-input:focus{border-color:var(--accent)}
+.search-input::placeholder{color:var(--muted)}
+
+/* Header */
+.page-header{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.page-header h1{font-size:22px;font-weight:600;color:var(--text);margin-bottom:.4rem}
+.page-header p{color:var(--muted);font-size:13px}
+.stats-row{display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap}
+.stat-pill{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;font-family:var(--mono);color:var(--muted)}
+.stat-pill span{color:var(--accent);font-weight:500}
+
+/* Category sections */
+.cat-section{margin-bottom:3rem;display:none}
+.cat-section.visible{display:block}
+.cat-header{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem}
+.cat-badge{padding:3px 10px;border-radius:4px;font-size:11px;font-weight:600;font-family:var(--mono);letter-spacing:.03em}
+.cat-title{font-size:17px;font-weight:600;color:var(--text)}
+.cat-count{font-size:12px;color:var(--muted);margin-left:auto;font-family:var(--mono)}
+
+/* Q&A cards */
+.qa-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:.75rem;overflow:hidden;transition:border-color .15s}
+.qa-card:hover{border-color:#3a3d47}
+.qa-question{padding:14px 16px;cursor:pointer;display:flex;align-items:flex-start;gap:10px;user-select:none}
+.q-num{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:28px;margin-top:1px;flex-shrink:0}
+.q-text{font-size:14px;color:var(--text);font-weight:500;flex:1;line-height:1.5}
+.q-toggle{font-size:14px;color:var(--muted);margin-left:8px;transition:transform .2s;flex-shrink:0;margin-top:2px}
+.qa-card.open .q-toggle{transform:rotate(180deg);color:var(--accent)}
+.qa-answer{display:none;padding:0 16px 16px 54px;border-top:1px solid var(--border)}
+.qa-card.open .qa-answer{display:block}
+.qa-answer p{color:#c5c8d0;font-size:13.5px;line-height:1.75;margin-bottom:.6rem}
+.qa-answer p:last-child{margin-bottom:0}
+.qa-answer ul{color:#c5c8d0;font-size:13.5px;line-height:1.75;padding-left:1.2rem;margin-bottom:.6rem}
+.qa-answer li{margin-bottom:.25rem}
+.qa-answer code{font-family:var(--mono);font-size:12px;background:var(--surface2);padding:1px 5px;border-radius:4px;color:var(--accent2)}
+.qa-answer strong{color:var(--text);font-weight:500}
+.tip-block{background:rgba(108,99,255,.08);border-left:3px solid var(--accent);padding:10px 12px;border-radius:0 6px 6px 0;margin-top:.75rem;font-size:13px;color:#a5a0ff;line-height:1.6}
+.tip-block strong{color:var(--accent)}
+.warn-block{background:rgba(245,158,11,.08);border-left:3px solid var(--warn);padding:10px 12px;border-radius:0 6px 6px 0;margin-top:.75rem;font-size:13px;color:#fcd34d;line-height:1.6}
+.priority-tag{display:inline-block;font-size:10px;font-family:var(--mono);padding:2px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;font-weight:500}
+.p-high{background:rgba(239,68,68,.15);color:#f87171}
+.p-med{background:rgba(245,158,11,.15);color:#fbbf24}
+.p-low{background:rgba(100,116,139,.15);color:#94a3b8}
+
+/* Category badge colors */
+.badge-intro{background:rgba(108,99,255,.15);color:#a5a0ff}
+.badge-linux{background:rgba(0,212,170,.12);color:#00d4aa}
+.badge-web{background:rgba(251,146,60,.12);color:#fb923c}
+.badge-cicd{background:rgba(168,85,247,.12);color:#c084fc}
+.badge-docker{background:rgba(14,165,233,.12);color:#38bdf8}
+.badge-k8s{background:rgba(34,197,94,.12);color:#4ade80}
+.badge-net{background:rgba(239,68,68,.12);color:#f87171}
+.badge-sec{background:rgba(245,158,11,.12);color:#fbbf24}
+.badge-cloud{background:rgba(99,179,237,.12);color:#63b3ed}
+.badge-db{background:rgba(203,213,225,.12);color:#94a3b8}
+.badge-beh{background:rgba(244,114,182,.12);color:#f472b6}
+
+/* Divider */
+.divider{height:1px;background:var(--border);margin:2rem 0}
+
+/* Scroll top */
+.scroll-top{position:fixed;bottom:2rem;right:2rem;background:var(--accent);color:#fff;border:none;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:18px;display:none;align-items:center;justify-content:center;z-index:99}
+.scroll-top.show{display:flex}
+
+/* No results */
+.no-results{text-align:center;padding:3rem;color:var(--muted);font-size:14px;display:none}
+
+@media(max-width:700px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:relative;overflow-x:auto;display:flex;flex-direction:row;flex-wrap:nowrap;padding:.75rem}
+  .sidebar-brand{display:none}
+  .search-wrap{display:none}
+  .nav-label{display:none}
+  .nav-item{flex-shrink:0;border-left:none;border-bottom:2px solid transparent;padding:6px 12px;white-space:nowrap}
+  .nav-item.active{border-bottom-color:var(--accent);border-left:none}
+  .main{padding:1.25rem}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-title">Interview Q&amp;A</div>
+    <div class="brand-sub">Mahfuj · BA Systems</div>
+  </div>
+  <div class="search-wrap">
+    <input class="search-input" type="text" id="searchBox" placeholder="Search questions..." oninput="searchQA()">
+  </div>
+  <div class="nav-label">Categories</div>
+  <div class="nav-item active" onclick="showCat('all')">All questions <span class="nav-count" id="cnt-all">88</span></div>
+  <div class="nav-label">Technical</div>
+  <div class="nav-item" onclick="showCat('intro')">Introduction &amp; HR <span class="nav-count">7</span></div>
+  <div class="nav-item" onclick="showCat('linux')">Linux &amp; OS <span class="nav-count">11</span></div>
+  <div class="nav-item" onclick="showCat('web')">Nginx &amp; Apache <span class="nav-count">7</span></div>
+  <div class="nav-item" onclick="showCat('cicd')">CI/CD &amp; DevOps <span class="nav-count">8</span></div>
+  <div class="nav-item" onclick="showCat('docker')">Docker <span class="nav-count">8</span></div>
+  <div class="nav-item" onclick="showCat('k8s')">Kubernetes <span class="nav-count">10</span></div>
+  <div class="nav-item" onclick="showCat('net')">Networking <span class="nav-count">13</span></div>
+  <div class="nav-item" onclick="showCat('sec')">Security &amp; OWASP <span class="nav-count">11</span></div>
+  <div class="nav-item" onclick="showCat('cloud')">Cloud &amp; Hosting <span class="nav-count">6</span></div>
+  <div class="nav-item" onclick="showCat('db')">Databases <span class="nav-count">5</span></div>
+  <div class="nav-label">Soft Skills</div>
+  <div class="nav-item" onclick="showCat('beh')">Behavioral <span class="nav-count">9</span></div>
+</nav>
+
+<main class="main">
+  <div class="page-header">
+    <h1>Complete Interview Q&amp;A</h1>
+    <p>Business Automation Ltd · Junior System Engineer · Tailored to Mahfuj Hasan's resume</p>
+    <div class="stats-row">
+      <div class="stat-pill"><span>88</span> total questions</div>
+      <div class="stat-pill"><span>11</span> categories</div>
+      <div class="stat-pill"><span id="answered-count">0</span> reviewed</div>
+    </div>
+  </div>
+
+  <div class="no-results" id="noResults">No questions match your search.</div>
+
+  <!-- ======================== INTRO ======================== -->
+  <div class="cat-section visible" id="cat-intro" data-cat="intro">
+    <div class="cat-header">
+      <span class="cat-badge badge-intro">HR</span>
+      <span class="cat-title">Introduction &amp; HR</span>
+      <span class="cat-count">7 questions</span>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">01</span><span class="q-text">Tell me about yourself.<span class="priority-tag p-high">Certain</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>I'm a final-year Computer Science graduate from Northern University Bangladesh, finishing with a 3.90 GPA — I ranked 1st in two semesters. I specialise in DevOps engineering and system security.</p>
+        <p>My most relevant experience is right here at Business Automation. During my trainee period I managed your CI/CD pipeline, provisioned a Kubernetes cluster from scratch, configured Nginx and Apache on Linux, and conducted cybersecurity assessments using Burp Suite, Nessus, and Nmap, aligned with OWASP Top 10.</p>
+        <p>On the project side, I built and pen-tested a production Spring Boot application secured with RBAC, BCrypt, CSRF tokens, and XSS headers. I also led an ML team to 97% accuracy in flood image classification using vision transformers.</p>
+        <p>I'm someone who deploys tools in real environments and validates them under pressure — which is exactly why this full-time role is the right next step for me.</p>
+        <div class="tip-block"><strong>Tip:</strong> Keep it under 90 seconds. End by connecting to the role: "...which is why I'm excited about contributing here full-time."</div>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">02</span><span class="q-text">Why do you want to work at Business Automation full-time?<span class="priority-tag p-high">Certain</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>My trainee experience gave me a clear picture of what BA does and the quality of problems I'd be solving — real production deployments, critical client infrastructure, security at scale. I already know the stack and the team, so there's zero ramp-up time from my side.</p>
+        <p>More importantly, the scope of this role is exactly where I want to build depth — CI/CD, Kubernetes, network security, and server management all in one position. I'm not looking for just any job; I want to become a senior DevOps or security engineer, and I believe BA is the right environment to do that seriously and fast.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">03</span><span class="q-text">Why should we hire you over other candidates?<span class="priority-tag p-high">Certain</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Three reasons. First, I already worked here — I know your CI/CD pipeline, your VMware setup, and your deployment workflow. No other candidate can say that. Second, I don't just study tools — I deploy them and test them in real environments. My Spring Boot project was pen-tested by me, not just built and left running. Third, my academic record — 3.90 GPA, ranked 1st in two semesters — shows I deliver results consistently under pressure. I'm confident, I'm hands-on, and I'm already familiar with your systems.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">04</span><span class="q-text">What are your strengths and weaknesses?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><strong>Strengths:</strong> I'm systematic under pressure — when something breaks I trace the root cause before touching anything. I'm also strong at connecting security and DevOps thinking, which most engineers treat as separate disciplines. And I follow through on things — I don't leave a project half-secured.</p>
+        <p><strong>Weakness:</strong> I haven't had extensive hands-on experience with physical network hardware — routers and switches — though I understand the protocol layer deeply. I'm actively working to bridge that gap. I also sometimes go deeper into a problem than the timeline strictly requires, which I've learned to balance against delivery pressure.</p>
+        <div class="tip-block"><strong>Tip:</strong> Never say "I work too hard" or "I'm a perfectionist." Give a real weakness with a real mitigation plan.</div>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">05</span><span class="q-text">Where do you see yourself in 3–5 years?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>In 3 years I want to be the engineer who owns infrastructure architecture decisions — not just executes them. I'm targeting a Senior DevOps or Cloud Security Engineer role, and I'd like to earn the CKA (Certified Kubernetes Administrator) and AWS Solutions Architect certifications along the way.</p>
+        <p>But fundamentally, I want to grow in depth here first. I'm not looking to job-hop after one year — I want to become the person BA trusts with its most critical deployments.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">06</span><span class="q-text">What is your expected salary?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>I'm open to a salary that reflects the market rate for a junior system engineer in Dhaka, given my hands-on experience with your stack. Based on my research, that's in the range of [research the current Dhaka market rate before the interview]. However, I'm more focused on the growth opportunity and the technical environment than the exact number at this stage.</p>
+        <div class="warn-block"><strong>Action before interview:</strong> Research the current junior system engineer salary range in Dhaka. Have a number ready — don't say "anything is fine."</div>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">07</span><span class="q-text">Do you have any questions for us?<span class="priority-tag p-high">Certain</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Yes — a few. What does the infrastructure stack look like for QueuePro's production deployments — primarily on-premise, cloud, or hybrid? What are the biggest current infrastructure pain points this hire is expected to help solve? And is there support for professional certifications like CKA or AWS?</p>
+        <div class="tip-block"><strong>Tip:</strong> Always ask 2–3 questions. It signals engagement and strategic thinking. Never ask about salary first.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== LINUX ======================== -->
+  <div class="cat-section" id="cat-linux" data-cat="linux">
+    <div class="cat-header">
+      <span class="cat-badge badge-linux">Linux</span>
+      <span class="cat-title">Linux &amp; OS</span>
+      <span class="cat-count">11 questions</span>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">08</span><span class="q-text">What Linux distributions have you worked with and what are the key differences?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>I've worked primarily with Ubuntu and CentOS/RHEL-based systems. Ubuntu uses <code>apt</code> for package management, follows the Debian family, and is more common for developer workloads. CentOS/Red Hat uses <code>yum</code> or <code>dnf</code>, is RHEL-compatible, and is preferred in enterprise and production server environments. Ubuntu also uses <code>ufw</code> for firewall management while RHEL uses <code>firewalld</code>. Red Hat has stricter SELinux enforcement by default.</p>
+        <p>For Kubernetes, I used Ubuntu. For enterprise deployments I'm familiar with CentOS as the standard. I understand the k0s lightweight Kubernetes distribution works well on both.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">09</span><span class="q-text">Explain Linux file permissions. What does <code>chmod 755</code> mean?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Linux permissions are split into three groups: owner, group, and others. Each group gets read (4), write (2), and execute (1) bits.</p>
+        <p><code>chmod 755</code> means: owner gets 7 (4+2+1 = read, write, execute), group gets 5 (4+0+1 = read, execute), others get 5 (read, execute). So the owner can do everything, while group and others can read and execute but not write. Typical for web server directories.</p>
+        <p>In symbolic form: <code>chmod u=rwx,g=rx,o=rx file</code>. I used this during my trainee period when configuring Nginx document roots — you want the web server user to read files but not modify them.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">10</span><span class="q-text">How do you manage users and groups in Linux?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Key commands: <code>useradd username</code> to create a user, <code>passwd username</code> to set a password, <code>usermod -aG groupname username</code> to add a user to a group without removing existing groups, <code>userdel -r username</code> to delete a user and their home directory.</p>
+        <p>For groups: <code>groupadd</code>, <code>groupdel</code>, <code>groups username</code> to see group membership. <code>id username</code> shows UID, GID, and all group memberships.</p>
+        <p>For sudo access: add to the sudo group with <code>usermod -aG sudo username</code> (Ubuntu) or edit <code>/etc/sudoers</code> via <code>visudo</code>. I managed user permissions extensively during my trainee period here — especially for service accounts running Nginx and application processes.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">11</span><span class="q-text">How do you manage services in Linux? What is systemctl?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><code>systemctl</code> is the systemd service manager. Key commands: <code>systemctl start nginx</code>, <code>systemctl stop nginx</code>, <code>systemctl restart nginx</code>, <code>systemctl reload nginx</code> (reloads config without downtime), <code>systemctl enable nginx</code> (auto-start on boot), <code>systemctl status nginx</code> (shows running state and recent logs).</p>
+        <p>To check logs for a service: <code>journalctl -u nginx -n 50 --no-pager</code> shows the last 50 lines. <code>journalctl -u nginx -f</code> follows live logs — I use this when debugging a failed deployment.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">12</span><span class="q-text">What commands do you use to monitor system performance?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <ul>
+          <li><code>top</code> / <code>htop</code> — real-time CPU, memory, process usage</li>
+          <li><code>free -h</code> — memory and swap usage</li>
+          <li><code>df -h</code> — disk space per filesystem</li>
+          <li><code>du -sh /path</code> — size of a specific directory</li>
+          <li><code>iostat</code> — disk I/O statistics</li>
+          <li><code>vmstat</code> — virtual memory, processes, CPU</li>
+          <li><code>uptime</code> — system load averages</li>
+          <li><code>ss -tulnp</code> or <code>netstat -tulnp</code> — listening ports and associated processes</li>
+          <li><code>ps aux | grep process</code> — find a specific process</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">13</span><span class="q-text">How do you set up a cron job? Give an example.<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Edit crontab with <code>crontab -e</code>. The format is: <code>minute hour day month weekday command</code></p>
+        <p>Example — run a backup script every day at 2 AM: <code>0 2 * * * /home/ubuntu/backup.sh >> /var/log/backup.log 2>&amp;1</code></p>
+        <p>The <code>2>&amp;1</code> redirects stderr to stdout so errors are also logged. <code>crontab -l</code> lists existing jobs. System-wide crons go in <code>/etc/cron.d/</code> or <code>/etc/crontab</code>.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">14</span><span class="q-text">What are important Linux log files and where are they?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <ul>
+          <li><code>/var/log/syslog</code> — general system messages (Ubuntu)</li>
+          <li><code>/var/log/messages</code> — general system messages (CentOS/RHEL)</li>
+          <li><code>/var/log/auth.log</code> — authentication and SSH login attempts</li>
+          <li><code>/var/log/nginx/access.log</code> — Nginx access logs</li>
+          <li><code>/var/log/nginx/error.log</code> — Nginx error logs</li>
+          <li><code>/var/log/apache2/error.log</code> — Apache errors</li>
+          <li><code>/var/log/kern.log</code> — kernel messages</li>
+          <li><code>journalctl -xe</code> — systemd journal with extended info</li>
+        </ul>
+        <p>I check <code>auth.log</code> during security assessments to look for failed SSH attempts and brute-force patterns.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">15</span><span class="q-text">How do you configure SSH for secure access?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Key hardening steps in <code>/etc/ssh/sshd_config</code>: set <code>PermitRootLogin no</code>, set <code>PasswordAuthentication no</code> and use key-based auth only, change the default port from 22 to reduce bot scans, set <code>MaxAuthTries 3</code>, and restrict allowed users with <code>AllowUsers username</code>.</p>
+        <p>For key-based auth: generate a key pair on the client with <code>ssh-keygen -t ed25519</code>, copy the public key to the server with <code>ssh-copy-id user@server</code>, which appends it to <code>~/.ssh/authorized_keys</code>.</p>
+        <p>Always restart sshd after changes: <code>systemctl restart sshd</code> — but keep an active session open in case of a config error.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">16</span><span class="q-text">What is a Linux firewall? How do you configure iptables or ufw?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><strong>ufw (Ubuntu):</strong> <code>ufw enable</code> activates it. <code>ufw allow 22</code> allows SSH, <code>ufw allow 80</code> HTTP, <code>ufw allow 443</code> HTTPS. <code>ufw deny 3306</code> blocks MySQL from external access. <code>ufw status verbose</code> shows rules.</p>
+        <p><strong>iptables (lower level, used on RHEL/CentOS):</strong> Rules are in chains — INPUT, OUTPUT, FORWARD. Example to block a specific IP: <code>iptables -A INPUT -s 192.168.1.100 -j DROP</code>. Allow established connections: <code>iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT</code>.</p>
+        <p>I configured firewall rules during my trainee period, particularly to restrict port access to microservices that should only be internally reachable.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">17</span><span class="q-text">What is SELinux and how does it differ from standard Linux permissions?<span class="priority-tag p-low">Possible</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>SELinux (Security-Enhanced Linux) is a mandatory access control (MAC) system built into RHEL/CentOS. Unlike standard discretionary access control (DAC) — where the file owner sets permissions — SELinux enforces policies set by the system administrator, regardless of what the owner wants.</p>
+        <p>SELinux has three modes: <code>Enforcing</code> (policies enforced, violations denied), <code>Permissive</code> (policies violated but only logged — useful for debugging), and <code>Disabled</code>. Check mode with <code>getenforce</code>, change temporarily with <code>setenforce 0</code> (permissive). Many deployment issues on CentOS are SELinux-related — for example, Nginx trying to connect to an application port that SELinux doesn't allow by default.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">18</span><span class="q-text">What is the Linux boot process?<span class="priority-tag p-low">Possible</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>BIOS/UEFI → bootloader (GRUB2) → kernel loads into memory → kernel mounts root filesystem → systemd (PID 1) starts → systemd loads targets (similar to runlevels) → user space services start → login prompt.</p>
+        <p>The <code>default.target</code> determines the boot mode — <code>multi-user.target</code> for servers (no GUI), <code>graphical.target</code> for desktops. Systemd units in <code>/etc/systemd/system/</code> define what starts at boot.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== WEB SERVERS ======================== -->
+  <div class="cat-section" id="cat-web" data-cat="web">
+    <div class="cat-header">
+      <span class="cat-badge badge-web">Web Servers</span>
+      <span class="cat-title">Nginx &amp; Apache</span>
+      <span class="cat-count">7 questions</span>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">19</span><span class="q-text">What is the difference between Nginx and Apache?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><strong>Apache</strong> uses a process/thread-per-request model — each connection spawns or is assigned a thread. This works well for dynamic content with <code>.htaccess</code> overrides but becomes memory-heavy under high concurrency.</p>
+        <p><strong>Nginx</strong> uses an event-driven, asynchronous model — a small number of worker processes handle thousands of connections simultaneously. This makes Nginx much more efficient for serving static files and as a reverse proxy under high load.</p>
+        <p>In practice: I use Nginx as the front-facing reverse proxy (handles SSL termination, static files, load balancing) and Apache for PHP/legacy app backends, or Nginx alone for modern deployments. During my trainee period here I configured and maintained both.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">20</span><span class="q-text">How do you configure Nginx as a reverse proxy with SSL?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>A basic Nginx reverse proxy config with SSL:</p>
+        <p><code>server { listen 443 ssl; server_name example.com; ssl_certificate /etc/letsencrypt/live/example.com/fullchain.pem; ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem; location / { proxy_pass http://localhost:8080; proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; } }</code></p>
+        <p>Add an HTTP-to-HTTPS redirect: <code>server { listen 80; server_name example.com; return 301 https://$host$request_uri; }</code></p>
+        <p>I configured this pattern for my Spring Boot application and also during my trainee work here.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">21</span><span class="q-text">What is a virtual host in Nginx/Apache and how do you set one up?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>A virtual host allows one server to host multiple websites on the same IP address, differentiated by domain name. In Nginx they're called server blocks; in Apache, virtual host directives.</p>
+        <p><strong>Nginx server block example:</strong> Create a file in <code>/etc/nginx/sites-available/mysite.conf</code>, then symlink to <code>sites-enabled/</code> with <code>ln -s</code>. The block has <code>server_name mysite.com</code>, a <code>root</code> directive pointing to the web root, and the appropriate location blocks.</p>
+        <p>After any config change: <code>nginx -t</code> to test for syntax errors, then <code>systemctl reload nginx</code> for zero-downtime reload.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">22</span><span class="q-text">How do you set up SSL/TLS using Let's Encrypt?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Install Certbot: <code>apt install certbot python3-certbot-nginx</code>. Run: <code>certbot --nginx -d example.com -d www.example.com</code>. Certbot automatically edits your Nginx config to add SSL directives and handles the ACME challenge to prove domain ownership.</p>
+        <p>Certificates expire every 90 days. Set up auto-renewal: <code>certbot renew --dry-run</code> to test, then it's automatically scheduled via systemd timer or cron. Check with <code>systemctl list-timers | grep certbot</code>.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">23</span><span class="q-text">How does load balancing work in Nginx?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Define an upstream block with backend servers, then proxy_pass to the upstream name: <code>upstream app_servers { server 192.168.1.10:8080; server 192.168.1.11:8080; }</code></p>
+        <p>Default method is round-robin. Other methods: <code>least_conn</code> (sends to server with fewest active connections), <code>ip_hash</code> (same client always hits same server — useful for sessions), <code>weight</code> (e.g. <code>server 192.168.1.10:8080 weight=3</code> gets 3x more traffic).</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">24</span><span class="q-text">A client gets a 502 Bad Gateway error. How do you diagnose it?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>502 means Nginx received an invalid response from the upstream. My diagnostic steps:</p>
+        <ul>
+          <li>Check if the upstream app is running: <code>systemctl status myapp</code> or <code>ps aux | grep java</code></li>
+          <li>Check if it's listening on the expected port: <code>ss -tulnp | grep 8080</code></li>
+          <li>Check Nginx error log: <code>tail -100 /var/log/nginx/error.log</code></li>
+          <li>Try directly hitting the upstream: <code>curl http://localhost:8080</code></li>
+          <li>Check if a firewall rule is blocking internal traffic: <code>ufw status</code></li>
+          <li>If the app crashed, check its logs and restart it</li>
+        </ul>
+        <div class="tip-block"><strong>Tip:</strong> This is a scenario question — they want to see a methodical process, not just the answer. Walk through your steps out loud.</div>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">25</span><span class="q-text">What is the difference between <code>restart</code> and <code>reload</code> for Nginx?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><code>systemctl restart nginx</code> stops the process completely and starts a new one — causes a brief downtime, all active connections are dropped.</p>
+        <p><code>systemctl reload nginx</code> sends a SIGHUP signal — Nginx forks new worker processes with the new config while old workers finish their current connections gracefully, then exit. Zero downtime. Always prefer reload for config changes in production.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== CI/CD ======================== -->
+  <div class="cat-section" id="cat-cicd" data-cat="cicd">
+    <div class="cat-header">
+      <span class="cat-badge badge-cicd">DevOps</span>
+      <span class="cat-title">CI/CD &amp; DevOps</span>
+      <span class="cat-count">8 questions</span>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">26</span><span class="q-text">Explain CI/CD. What does each stage mean?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><strong>CI (Continuous Integration):</strong> Developers merge code frequently to a shared branch. Each merge triggers an automated pipeline that builds the code and runs tests, catching integration issues early.</p>
+        <p><strong>CD (Continuous Delivery/Deployment):</strong> Continuous Delivery means the code is always in a deployable state, with deployment triggered manually. Continuous Deployment goes further — every passing build is deployed to production automatically.</p>
+        <p>A typical pipeline I worked with: code push → Jenkins triggers → Maven build → unit tests → Docker image build → push to registry → ArgoCD detects change → deploys to Kubernetes.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">27</span><span class="q-text">Walk me through how you set up a Jenkins pipeline here during your trainee period.<span class="priority-tag p-high">Certain</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>I managed a Jenkins pipeline that deployed a Java application to a VMware virtual environment. The pipeline had these stages: <strong>Checkout</strong> — pulls source code from Git. <strong>Build</strong> — Maven compiles and packages the Java app into a JAR. <strong>Test</strong> — unit tests run, pipeline fails here if tests fail. <strong>Docker Build</strong> — builds a Docker image using the Dockerfile in the repo. <strong>Push</strong> — image is pushed to a container registry. <strong>Deploy</strong> — ArgoCD detects the new image tag in the Kubernetes manifests (managed via GitOps) and applies the update to the cluster.</p>
+        <p>I also configured Jenkins agents, managed credentials securely using Jenkins credential store, and set up email notifications on build failures.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">28</span><span class="q-text">What is GitOps? How does ArgoCD implement it?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>GitOps is an operational framework where the desired state of infrastructure and applications is declared in a Git repository. Git becomes the single source of truth — any change goes through a PR, is reviewed, merged, and then automatically applied.</p>
+        <p>ArgoCD implements GitOps for Kubernetes. It continuously watches a Git repo containing Kubernetes YAML manifests. If the live cluster state drifts from the repo, ArgoCD detects it and can automatically sync (reconcile) the cluster back to the desired state. This gives you automatic audit history (every change is a Git commit), easy rollback (revert a commit), and self-healing infrastructure.</p>
+        <p>I implemented this during my trainee period — developers push to Git, Jenkins builds and updates the image tag in manifests, ArgoCD picks up the change and deploys.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">29</span><span class="q-text">How do you roll back a bad deployment?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>With ArgoCD/GitOps: revert the Git commit that changed the manifest, ArgoCD auto-syncs the rollback. With Kubernetes directly: <code>kubectl rollout undo deployment/myapp</code> rolls back to the previous ReplicaSet. <code>kubectl rollout history deployment/myapp</code> shows revision history, and <code>kubectl rollout undo deployment/myapp --to-revision=2</code> rolls back to a specific revision.</p>
+        <p>With Jenkins pipelines I always tag Docker images with the git commit SHA, not just "latest", so rolling back means re-deploying the previous tagged image — no guessing.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">30</span><span class="q-text">What is a blue-green deployment?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Blue-green deployment runs two identical production environments — "blue" (current live) and "green" (new version). Traffic is served entirely by blue. You deploy the new version to green, test it, then switch the load balancer or DNS to point to green. If something goes wrong, you flip back to blue instantly — zero downtime rollback.</p>
+        <p>In Kubernetes this can be implemented by running two deployments with different labels and switching the Service selector between them. It costs more resources since both environments run simultaneously, but the rollback is instantaneous.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">31</span><span class="q-text">What is Infrastructure as Code (IaC)? What tools are used?<span class="priority-tag p-low">Possible</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>IaC means defining and managing infrastructure through code rather than manual configuration, so infrastructure is version-controlled, repeatable, and auditable. Key tools: <strong>Terraform</strong> — cloud-agnostic, declarative; used to provision AWS/GCP/Azure resources. <strong>Ansible</strong> — agentless configuration management, used to configure servers after provisioning. <strong>Helm</strong> — Kubernetes package manager, templates Kubernetes manifests.</p>
+        <p>I used Kubernetes YAML manifests as a form of IaC — declarative configuration stored in Git and applied by ArgoCD.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">32</span><span class="q-text">What is a Jenkinsfile and how is a declarative pipeline structured?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>A Jenkinsfile is a text file stored in the root of a repository that defines the pipeline as code. The declarative syntax uses a <code>pipeline</code> block with <code>agent</code> (where to run), <code>environment</code> (variables), and <code>stages</code> (sequence of steps).</p>
+        <p>Example structure: <code>pipeline { agent any; environment { IMAGE = "myapp:${env.BUILD_NUMBER}" }; stages { stage('Build') { steps { sh 'mvn package' } }; stage('Docker') { steps { sh "docker build -t $IMAGE ." } } } }</code></p>
+        <p>Storing the Jenkinsfile in Git means pipeline changes go through code review, just like application code.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">33</span><span class="q-text">What is the difference between a canary release and a rolling update?<span class="priority-tag p-low">Possible</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><strong>Rolling update:</strong> Gradually replaces old pods with new ones — Kubernetes does this by default. At any point, some pods are old and some are new. If the new version has a bug, it affects an increasing number of users until you catch it.</p>
+        <p><strong>Canary release:</strong> Deploy the new version to a small subset of users first (e.g. 5%), monitor for errors, then gradually increase. If problems appear, only 5% of users were affected. Requires traffic splitting — achievable in Kubernetes with Nginx Ingress annotations or service mesh tools like Istio.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== DOCKER ======================== -->
+  <div class="cat-section" id="cat-docker" data-cat="docker">
+    <div class="cat-header">
+      <span class="cat-badge badge-docker">Docker</span>
+      <span class="cat-title">Docker &amp; Containers</span>
+      <span class="cat-count">8 questions</span>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">34</span><span class="q-text">What is Docker? How is a container different from a VM?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Docker is a containerization platform that packages applications and their dependencies into a portable, self-contained unit called a container.</p>
+        <p><strong>Container vs VM:</strong> A VM virtualises the entire hardware stack and runs a full OS — it needs a hypervisor (like VMware) and a complete guest OS per VM, which is heavy (GBs of RAM). A container shares the host OS kernel — it only packages the application and its libraries. Containers start in seconds, use MBs of RAM, and are much more portable. The trade-off: VMs provide stronger isolation (separate kernels), which is why some enterprises still use VMs for compliance-sensitive workloads.</p>
+        <p>In my trainee work, I ran Docker containers on top of VMware VMs — combining both: VMs for isolation and resource allocation, Docker for application portability.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">35</span><span class="q-text">Explain common Dockerfile instructions with examples.<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <ul>
+          <li><code>FROM openjdk:21-jre-slim</code> — base image</li>
+          <li><code>WORKDIR /app</code> — set working directory inside container</li>
+          <li><code>COPY target/app.jar app.jar</code> — copy file from host to container</li>
+          <li><code>RUN apt-get update && apt-get install -y curl</code> — execute command during build</li>
+          <li><code>EXPOSE 8080</code> — document which port the app listens on</li>
+          <li><code>ENV SPRING_PROFILES_ACTIVE=prod</code> — set environment variable</li>
+          <li><code>ENTRYPOINT ["java", "-jar", "app.jar"]</code> — command that always runs</li>
+          <li><code>CMD ["--server.port=8080"]</code> — default arguments, can be overridden</li>
+        </ul>
+        <p>I used a multi-stage build for my Spring Boot project: first stage builds with Maven (large image), second stage copies only the JAR into a slim JRE image — final image is ~150MB instead of ~800MB.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">36</span><span class="q-text">What are Docker networking modes?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>Bridge (default):</strong> Containers on the same bridge network can talk to each other by name. Isolated from the host network. Most common for local development.</li>
+          <li><strong>Host:</strong> Container shares the host's network namespace directly — no isolation. Highest performance, but port conflicts are possible.</li>
+          <li><strong>None:</strong> No network. Completely isolated — useful for batch processing jobs.</li>
+          <li><strong>Overlay:</strong> Spans multiple Docker hosts — used by Docker Swarm for multi-host networking.</li>
+        </ul>
+        <p>For my Spring Boot project, I created a custom bridge network so the app container and PostgreSQL container could communicate by service name without exposing the database port externally.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">37</span><span class="q-text">What are Docker volumes and when should you use them?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Containers are ephemeral — data written inside a container is lost when it's removed. Volumes persist data outside the container lifecycle.</p>
+        <p>Types: <strong>Named volumes</strong> (<code>docker volume create mydata</code>) — managed by Docker, stored in <code>/var/lib/docker/volumes/</code>, best for production databases. <strong>Bind mounts</strong> (<code>-v /host/path:/container/path</code>) — map a host directory directly, useful for development (code changes reflect immediately). <strong>tmpfs</strong> — stored in host memory, never on disk, good for sensitive temporary data.</p>
+        <p>I used named volumes for PostgreSQL data in my project so the database survived container restarts.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">38</span><span class="q-text">What is docker-compose and when would you use it vs Kubernetes?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><code>docker-compose</code> defines and runs multi-container applications using a YAML file. One command (<code>docker-compose up</code>) starts all services — app, database, cache — with their networks and volumes configured.</p>
+        <p>Use docker-compose for: local development, single-server deployments, simple stacks. Use Kubernetes for: multi-node clusters, high availability, auto-scaling, zero-downtime deployments, production workloads requiring orchestration.</p>
+        <p>I used docker-compose for local testing of my Spring Boot + PostgreSQL stack, then deployed with k0s Kubernetes in production.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">39</span><span class="q-text">How do you reduce Docker image size?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <ul>
+          <li>Use <strong>multi-stage builds</strong> — build in a full image, copy only the artifact to a slim base image</li>
+          <li>Use <strong>slim or alpine base images</strong> — <code>openjdk:21-jre-slim</code> instead of <code>openjdk:21</code></li>
+          <li>Combine <code>RUN</code> commands with <code>&&</code> and clean up in the same layer: <code>RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*</code></li>
+          <li>Use <code>.dockerignore</code> to exclude <code>node_modules</code>, <code>target/</code>, <code>.git</code> from the build context</li>
+          <li>Don't copy unnecessary files into the image</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">40</span><span class="q-text">What is a container registry? What did you use?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>A container registry stores and distributes Docker images. The pipeline builds an image, pushes it to the registry with a tag, and then Kubernetes pulls the image from the registry during deployment.</p>
+        <p>Public registries: Docker Hub (free, public). Private registries: AWS ECR, Google Artifact Registry, or a self-hosted registry with <code>docker run -d -p 5000:5000 registry:2</code>. I used Docker Hub during my trainee work. For production environments I recommend a private registry so images aren't publicly accessible.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">41</span><span class="q-text">How do you debug a container that won't start?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <ul>
+          <li><code>docker ps -a</code> — see all containers including stopped ones and their exit codes</li>
+          <li><code>docker logs container_name</code> — view stdout/stderr from the container</li>
+          <li><code>docker inspect container_name</code> — detailed config, mounts, env vars, network settings</li>
+          <li><code>docker run -it image_name /bin/sh</code> — run an interactive shell to explore the image</li>
+          <li>Check if the port is already in use on the host: <code>ss -tulnp | grep 8080</code></li>
+          <li>Check if the image was built correctly: <code>docker history image_name</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== KUBERNETES ======================== -->
+  <div class="cat-section" id="cat-k8s" data-cat="k8s">
+    <div class="cat-header">
+      <span class="cat-badge badge-k8s">K8s</span>
+      <span class="cat-title">Kubernetes</span>
+      <span class="cat-count">10 questions</span>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">42</span><span class="q-text">Explain Kubernetes architecture — control plane vs worker nodes.<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><strong>Control Plane (Master):</strong> Manages the cluster state. Components: <code>kube-apiserver</code> (REST API, single entry point for all commands), <code>etcd</code> (key-value store, cluster's source of truth), <code>kube-scheduler</code> (assigns pods to nodes based on resources), <code>kube-controller-manager</code> (runs controllers like ReplicaSet, Node controllers).</p>
+        <p><strong>Worker Nodes:</strong> Run the actual workloads. Components: <code>kubelet</code> (agent that ensures containers in pods are running), <code>kube-proxy</code> (handles network routing and service IP rules), container runtime (Docker/containerd/CRI-O).</p>
+        <p>With k0s, I set up a single-node cluster where the control plane and worker ran on the same node for our training environment.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">43</span><span class="q-text">What is the difference between a Pod, Deployment, and Service?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><strong>Pod:</strong> The smallest deployable unit. Wraps one or more containers that share network and storage. Pods are ephemeral — they die and new ones are created.</p>
+        <p><strong>Deployment:</strong> A controller that manages a desired number of pod replicas. Handles rolling updates, rollbacks, and self-healing (restarts failed pods). I always use Deployments for stateless apps — never create bare pods directly in production.</p>
+        <p><strong>Service:</strong> Provides a stable DNS name and IP for a set of pods, since pod IPs change. Types: <code>ClusterIP</code> (internal only), <code>NodePort</code> (exposes on host port), <code>LoadBalancer</code> (cloud load balancer). I used ClusterIP for DB access and NodePort to expose the Spring Boot app externally.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">44</span><span class="q-text">What is a StatefulSet and when do you use it instead of a Deployment?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>StatefulSet is for applications that need stable, persistent identity across restarts — like databases. Differences from Deployment: pods get stable, ordered names (pod-0, pod-1), each pod gets its own persistent volume that stays bound to that specific pod even after rescheduling, and pods start/stop in order.</p>
+        <p>Use StatefulSet for: PostgreSQL, MySQL, MongoDB, Redis clusters, Kafka, Elasticsearch. Use Deployment for: stateless web servers, API services, any app that treats all instances as identical.</p>
+        <p>In my Spring Boot project I used a Deployment for the app and a StatefulSet approach conceptually for PostgreSQL (though in a single-node k0s environment, a Deployment with a PVC also works).</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">45</span><span class="q-text">What is a ConfigMap and a Secret? How are they different?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Both store configuration data as key-value pairs that can be injected into pods as environment variables or mounted as files.</p>
+        <p><strong>ConfigMap:</strong> For non-sensitive configuration — database URL, server port, feature flags. Stored in plaintext in etcd.</p>
+        <p><strong>Secret:</strong> For sensitive data — passwords, API keys, TLS certificates. Stored base64-encoded (not encrypted by default in etcd, unless encryption at rest is configured). Should be referenced by pods, not hardcoded in YAML files committed to Git.</p>
+        <p>I used Secrets to inject the PostgreSQL password into my Spring Boot app as an environment variable, keeping credentials out of the source code entirely.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">46</span><span class="q-text">What is RBAC in Kubernetes?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>RBAC (Role-Based Access Control) controls who can do what in a Kubernetes cluster. Components: <strong>Role</strong> (defines permissions within a namespace), <strong>ClusterRole</strong> (cluster-wide permissions), <strong>RoleBinding</strong> (binds a Role to a user or service account), <strong>ClusterRoleBinding</strong> (binds a ClusterRole cluster-wide).</p>
+        <p>Example: a CI/CD service account might have a Role that allows only <code>get, list, update</code> on Deployments — not full admin access. This follows the principle of least privilege. I implemented RBAC in my Spring Boot project at the application level (Spring Security) and understand the Kubernetes RBAC layer from my trainee work with the cluster.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">47</span><span class="q-text">List 10 important kubectl commands you use regularly.<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <ul>
+          <li><code>kubectl get pods -n namespace</code> — list pods in a namespace</li>
+          <li><code>kubectl describe pod pod-name</code> — detailed pod info, events, and error messages</li>
+          <li><code>kubectl logs pod-name -f</code> — follow container logs</li>
+          <li><code>kubectl exec -it pod-name -- /bin/sh</code> — shell into a running container</li>
+          <li><code>kubectl apply -f deployment.yaml</code> — apply a manifest</li>
+          <li><code>kubectl delete -f deployment.yaml</code> — delete resources defined in manifest</li>
+          <li><code>kubectl rollout status deployment/myapp</code> — watch rollout progress</li>
+          <li><code>kubectl rollout undo deployment/myapp</code> — rollback</li>
+          <li><code>kubectl scale deployment myapp --replicas=3</code> — scale a deployment</li>
+          <li><code>kubectl get events --sort-by=.metadata.creationTimestamp</code> — recent cluster events for debugging</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">48</span><span class="q-text">What is a Kubernetes Ingress?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>An Ingress is a Kubernetes resource that manages external HTTP/HTTPS traffic routing to services inside the cluster, based on rules (host or path). It requires an Ingress Controller — typically Nginx Ingress Controller — running in the cluster.</p>
+        <p>Example: requests to <code>app.example.com/api</code> go to the API service, <code>app.example.com/</code> go to the frontend service. Ingress also handles SSL termination — you attach a TLS secret and the Ingress Controller handles HTTPS, so individual services don't need to manage SSL themselves.</p>
+        <p>This is much better than NodePort or LoadBalancer per service, as a single Ingress can route to many services.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">49</span><span class="q-text">How do you set resource limits on a Kubernetes pod?<span class="priority-tag p-low">Possible</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>In the pod spec under <code>resources</code>: <code>requests</code> is what the scheduler uses to find a node with enough capacity. <code>limits</code> is the hard cap — if a container exceeds the CPU limit it gets throttled; if it exceeds the memory limit it gets OOMKilled.</p>
+        <p>Example in YAML: <code>resources: { requests: { memory: "256Mi", cpu: "250m" }, limits: { memory: "512Mi", cpu: "500m" } }</code>. The <code>m</code> is millicores — 250m = 0.25 CPU cores. Always set both — a pod without limits can starve other pods on the same node.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">50</span><span class="q-text">What is k0s and why did you use it?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>k0s is a lightweight, zero-dependency Kubernetes distribution by Mirantis. It ships as a single binary with no host OS package dependencies, making it very easy to deploy on bare metal or VMs without a complex installer. Ideal for edge deployments, resource-constrained environments, or when you want a production-grade cluster without the overhead of kubeadm or managed cloud services.</p>
+        <p>I chose k0s for my personal Spring Boot project because I could deploy a fully functional Kubernetes cluster on a Linux server with a single command, without needing a cloud provider. It supports all standard Kubernetes APIs so everything I learned transfers directly to any other K8s environment.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">51</span><span class="q-text">A pod is in <code>CrashLoopBackOff</code> state. How do you debug it?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>CrashLoopBackOff means the container is crashing repeatedly and Kubernetes is backing off between restarts. Steps:</p>
+        <ul>
+          <li><code>kubectl describe pod pod-name</code> — check Events section for error messages, OOMKilled, image pull errors</li>
+          <li><code>kubectl logs pod-name --previous</code> — logs from the <em>previous</em> crashed container (current logs may be empty)</li>
+          <li>Check if it's an OOMKill (memory limit exceeded) — increase memory limit or fix a memory leak</li>
+          <li>Check if the app is crashing due to missing env vars or misconfigured secrets</li>
+          <li>Check if the image is correct: <code>kubectl get pod pod-name -o yaml | grep image</code></li>
+          <li>Run the container locally with <code>docker run</code> to reproduce the crash outside Kubernetes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== NETWORKING ======================== -->
+  <div class="cat-section" id="cat-net" data-cat="net">
+    <div class="cat-header">
+      <span class="cat-badge badge-net">Network</span>
+      <span class="cat-title">Networking</span>
+      <span class="cat-count">13 questions</span>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">52</span><span class="q-text">Explain the OSI model. Which layers are most relevant to your work?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>The 7 layers: Physical (cables) → Data Link (MAC, switches) → Network (IP, routing) → Transport (TCP/UDP, ports) → Session → Presentation (encryption/encoding) → Application (HTTP, DNS, FTP).</p>
+        <p>Most relevant to system engineering: Layer 3 (Network) for IP addressing and routing, Layer 4 (Transport) for TCP vs UDP and port management, Layer 7 (Application) for HTTP/HTTPS, DNS, and what Nginx/firewalls work with. When I run Nmap, it operates across layers 3–4. When I configure Nginx, I'm working at layer 7. Firewall rules can operate at layers 3–4 (iptables) or layer 7 (WAF).</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">53</span><span class="q-text">What is the difference between TCP and UDP?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><strong>TCP (Transmission Control Protocol):</strong> Connection-oriented. Establishes a connection via 3-way handshake (SYN → SYN-ACK → ACK). Guarantees delivery, ordering, and error checking. Used for HTTP/HTTPS, SSH, FTP, database connections — anything where data integrity matters.</p>
+        <p><strong>UDP (User Datagram Protocol):</strong> Connectionless. Fire-and-forget — no handshake, no delivery guarantee, no ordering. Much faster and lower overhead. Used for DNS queries, video streaming, VoIP, gaming — where speed matters more than perfect delivery.</p>
+        <p>DNS uses UDP for normal queries (fast, small packets) but falls back to TCP when the response is too large for one UDP packet (over 512 bytes).</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">54</span><span class="q-text">Explain subnetting. Calculate the subnet for 192.168.10.0/28.<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Subnetting divides a network into smaller segments. The prefix length tells you how many bits are for the network — the rest are for hosts.</p>
+        <p><strong>/28 calculation:</strong> 32 - 28 = 4 host bits. 2⁴ = 16 addresses total. Subtract 2 (network + broadcast) = <strong>14 usable hosts</strong>.</p>
+        <p>For 192.168.10.0/28: Network = 192.168.10.0, Broadcast = 192.168.10.15, Usable hosts = 192.168.10.1 to 192.168.10.14, Subnet mask = 255.255.255.240.</p>
+        <div class="tip-block"><strong>Quick reference:</strong> /24 = 254 hosts | /25 = 126 | /26 = 62 | /27 = 30 | /28 = 14 | /29 = 6 | /30 = 2</div>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">55</span><span class="q-text">What happens when you type <code>https://ba-systems.com</code> in a browser?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>1. Browser checks local DNS cache. If not found, queries the OS resolver. 2. Recursive DNS query: local resolver → root nameserver → TLD nameserver (.com) → authoritative nameserver → returns the IP address. 3. Browser opens a TCP connection to port 443 (HTTPS) — 3-way handshake (SYN, SYN-ACK, ACK). 4. TLS handshake: server sends certificate, browser verifies it against trusted CAs, they negotiate a cipher suite and exchange keys. 5. Encrypted HTTP request is sent. 6. Server processes the request, sends HTTP response. 7. Browser renders the HTML, making additional requests for CSS, JS, images.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">56</span><span class="q-text">Explain DNS. What types of DNS records do you know?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>DNS (Domain Name System) translates human-readable domain names to IP addresses. Key record types:</p>
+        <ul>
+          <li><strong>A</strong> — maps domain to IPv4 address (example.com → 93.184.216.34)</li>
+          <li><strong>AAAA</strong> — maps domain to IPv6 address</li>
+          <li><strong>CNAME</strong> — alias pointing to another domain (www.example.com → example.com)</li>
+          <li><strong>MX</strong> — mail server for the domain</li>
+          <li><strong>TXT</strong> — text data, used for SPF, DKIM (email anti-spoofing), domain verification</li>
+          <li><strong>NS</strong> — specifies the authoritative nameservers for the domain</li>
+          <li><strong>PTR</strong> — reverse DNS, IP to domain name</li>
+          <li><strong>SOA</strong> — Start of Authority, zone metadata</li>
+        </ul>
+        <p>I configured DNS during my trainee period here — setting up A records and managing zone files on Linux-based DNS servers.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">57</span><span class="q-text">What is the difference between a router and a switch?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><strong>Switch (Layer 2):</strong> Connects devices within the same network (LAN). Uses MAC addresses to forward frames between ports. A switch builds a MAC address table — it learns which device is on which port and sends frames only to the correct port (unicast), reducing unnecessary traffic. VLANs are implemented at the switch level to segment networks logically.</p>
+        <p><strong>Router (Layer 3):</strong> Connects different networks together and routes packets between them using IP addresses and routing tables. The default gateway on any device is a router. It performs NAT (Network Address Translation) to allow multiple private IPs to share one public IP.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">58</span><span class="q-text">What is NAT and why is it used?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>NAT (Network Address Translation) allows multiple devices on a private network (using RFC 1918 addresses like 192.168.x.x) to share a single public IP address. The router modifies the source IP of outgoing packets to its own public IP and keeps a translation table to route replies back to the correct private device.</p>
+        <p>There are 4.3 billion IPv4 addresses — far fewer than the number of internet-connected devices. NAT solves this by hiding entire networks behind one public IP. It also provides a degree of security by default since external hosts can't directly initiate connections to internal devices (though it's not a substitute for a proper firewall).</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">59</span><span class="q-text">What is the difference between LAN, WAN, and MAN?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><strong>LAN (Local Area Network):</strong> Covers a small area — office, building, home. High bandwidth, low latency, privately owned infrastructure. Ethernet/Wi-Fi.</p>
+        <p><strong>MAN (Metropolitan Area Network):</strong> Covers a city or campus. Example: connecting multiple office branches across Dhaka via fibre. Typically owned by an ISP or enterprise.</p>
+        <p><strong>WAN (Wide Area Network):</strong> Covers a large geographic area — country or global. The internet is the largest WAN. Uses leased lines, MPLS, or VPN tunnels. Higher latency and cost than LAN.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">60</span><span class="q-text">What is a VLAN and why is it used?<span class="priority-tag p-low">Possible</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>A VLAN (Virtual LAN) logically segments a physical network into separate broadcast domains without needing physical separation. Devices on VLAN 10 can't talk to devices on VLAN 20 unless traffic goes through a router (Layer 3 switch).</p>
+        <p>Used for: security isolation (separating the server network from the guest Wi-Fi network), traffic management (reducing broadcast traffic in large networks), compliance (keeping PCI/sensitive systems isolated). In a corporate environment like BA with 300+ clients, VLANs help isolate client traffic from internal systems.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">61</span><span class="q-text">What is the difference between HTTP and HTTPS? What is TLS?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>HTTP (port 80) transmits data in plaintext — anyone intercepting the traffic can read it. HTTPS (port 443) encrypts the communication using TLS.</p>
+        <p>TLS (Transport Layer Security) works via: 1) The server presents its certificate (containing its public key, issued by a trusted CA). 2) The client verifies the certificate chain. 3) They negotiate a cipher suite and use asymmetric crypto to securely exchange a symmetric session key. 4) All subsequent communication is encrypted with the symmetric key (much faster than asymmetric).</p>
+        <p>I configured TLS termination at Nginx for all my deployments and implemented HSTS headers to prevent protocol downgrade attacks.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">62</span><span class="q-text">What network ports should every system engineer know?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>22</strong> — SSH (TCP)</li>
+          <li><strong>25/465/587</strong> — SMTP (email sending)</li>
+          <li><strong>53</strong> — DNS (UDP/TCP)</li>
+          <li><strong>80</strong> — HTTP</li>
+          <li><strong>443</strong> — HTTPS</li>
+          <li><strong>3306</strong> — MySQL</li>
+          <li><strong>5432</strong> — PostgreSQL</li>
+          <li><strong>6379</strong> — Redis</li>
+          <li><strong>8080/8443</strong> — common app ports</li>
+          <li><strong>2379/2380</strong> — etcd (Kubernetes)</li>
+          <li><strong>6443</strong> — Kubernetes API server</li>
+          <li><strong>10250</strong> — kubelet API</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">63</span><span class="q-text">How do you troubleshoot network connectivity between two servers?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <ul>
+          <li><code>ping target_ip</code> — tests basic ICMP reachability (Layer 3)</li>
+          <li><code>traceroute target_ip</code> — shows each hop to the destination, identifies where packets are dropping</li>
+          <li><code>curl -v http://target:port</code> — tests HTTP connectivity and shows response headers</li>
+          <li><code>telnet target_ip port</code> or <code>nc -zv target_ip port</code> — tests if a specific TCP port is open</li>
+          <li><code>nmap -p port target_ip</code> — port scan</li>
+          <li>Check firewall rules on both servers: <code>ufw status</code> / <code>iptables -L</code></li>
+          <li>Check routing table: <code>ip route show</code></li>
+          <li>Check if the service is actually listening: <code>ss -tulnp | grep port</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">64</span><span class="q-text">What is IP routing and how does a routing table work?<span class="priority-tag p-low">Possible</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>IP routing is the process of forwarding packets from source to destination across multiple networks. Every device has a routing table — a list of destination network prefixes and the next-hop address or interface to use.</p>
+        <p>When a packet arrives, the router does longest-prefix matching — it finds the most specific matching route. A default route (0.0.0.0/0) matches everything and is the "gateway of last resort" when no more specific route exists. Check the routing table with <code>ip route show</code> on Linux. Key entries: connected routes (directly attached networks) and static/dynamic routes (configured manually or learned via protocols like OSPF or BGP).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== SECURITY ======================== -->
+  <div class="cat-section" id="cat-sec" data-cat="sec">
+    <div class="cat-header">
+      <span class="cat-badge badge-sec">Security</span>
+      <span class="cat-title">Security &amp; OWASP</span>
+      <span class="cat-count">11 questions</span>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">65</span><span class="q-text">Walk me through the OWASP Top 10 — all of them.<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>A01 — Broken Access Control:</strong> Users can access resources or functions outside their permissions. Prevented with RBAC, server-side authorisation checks.</li>
+          <li><strong>A02 — Cryptographic Failures:</strong> Sensitive data exposed due to weak/missing encryption. Use TLS, strong hashing (BCrypt for passwords, not MD5/SHA1).</li>
+          <li><strong>A03 — Injection (SQL, Command, LDAP):</strong> Untrusted data sent to an interpreter. Prevented with parameterised queries, input validation.</li>
+          <li><strong>A04 — Insecure Design:</strong> Missing security controls at the design level — not just implementation flaws.</li>
+          <li><strong>A05 — Security Misconfiguration:</strong> Default credentials, open cloud storage, verbose error messages, unnecessary features enabled.</li>
+          <li><strong>A06 — Vulnerable and Outdated Components:</strong> Using libraries with known CVEs. Keep dependencies updated, use tools like Dependabot.</li>
+          <li><strong>A07 — Identification and Authentication Failures:</strong> Weak passwords, broken session management, missing MFA.</li>
+          <li><strong>A08 — Software and Data Integrity Failures:</strong> Code or pipeline updates without integrity verification. Use signed commits, verify checksums.</li>
+          <li><strong>A09 — Security Logging and Monitoring Failures:</strong> Not detecting breaches because logs are inadequate or not monitored.</li>
+          <li><strong>A10 — Server-Side Request Forgery (SSRF):</strong> Server fetches a URL supplied by an attacker, used to access internal systems.</li>
+        </ul>
+        <div class="tip-block"><strong>Tip:</strong> For your Spring Boot project, mention you addressed A01, A02, A03, A05, A07, and A09 directly.</div>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">66</span><span class="q-text">What is SQL Injection and how do you prevent it?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>SQL Injection occurs when user input is concatenated directly into a SQL query, allowing an attacker to manipulate the query. Classic example: a login form where username input of <code>' OR '1'='1</code> turns <code>SELECT * FROM users WHERE username='input' AND password='pass'</code> into a query that always returns true, bypassing authentication.</p>
+        <p><strong>Prevention:</strong> Always use parameterised queries (prepared statements) — the query structure is compiled first, then user input is passed as a parameter that can never change the query structure. In my Spring Boot project I used JPA/Hibernate which generates parameterised queries by default. Never use string concatenation to build SQL queries.</p>
+        <p>I tested for SQLi during my trainee security assessments using Burp Suite's scanner and manual payloads.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">67</span><span class="q-text">What is CSRF and how did you protect against it in your Spring Boot project?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>CSRF (Cross-Site Request Forgery) tricks an authenticated user's browser into making an unwanted request to a site they're logged into. Example: a malicious site has an invisible form that submits a bank transfer to your bank's URL — the browser sends the victim's session cookies automatically.</p>
+        <p><strong>Protection:</strong> Use a CSRF token — a unique, secret, session-tied value embedded in every form and verified server-side. Since the attacker's site can't read the token (same-origin policy), the forged request fails. Spring Security enables CSRF protection by default — it generates a token stored in the session and expects it in a header or form field on every state-changing request. I kept this enabled in my Spring Boot project and verified it held up under manual pen testing.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">68</span><span class="q-text">What is XSS? What types are there?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>XSS (Cross-Site Scripting) occurs when malicious scripts are injected into web pages viewed by other users. Types:</p>
+        <ul>
+          <li><strong>Stored XSS:</strong> Attacker stores malicious script in a database (e.g. a comment field). Every user who views that page executes the script. Most dangerous.</li>
+          <li><strong>Reflected XSS:</strong> Malicious script is in the URL and reflected in the response. Victim must click a crafted link. Common in search results pages.</li>
+          <li><strong>DOM-based XSS:</strong> Script executes via JavaScript manipulating the DOM client-side, without a server round-trip.</li>
+        </ul>
+        <p><strong>Prevention:</strong> Output encoding (escape HTML entities before rendering user input), Content Security Policy (CSP) headers to restrict what scripts can execute, and <code>HttpOnly</code> cookie flag to prevent JavaScript from reading session cookies. I implemented XSS protection headers in my Spring Boot app via Spring Security's <code>headers().xssProtection()</code>.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">69</span><span class="q-text">How have you used Burp Suite? What can it do?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Burp Suite is a web application security testing platform. I used it during my trainee security assessments here. Key features I worked with:</p>
+        <ul>
+          <li><strong>Proxy:</strong> Intercepts HTTP/HTTPS traffic between browser and target. You can inspect, modify, or replay any request.</li>
+          <li><strong>Repeater:</strong> Manually craft and replay requests to test for vulnerabilities — I used this for SQLi and XSS testing.</li>
+          <li><strong>Scanner (Pro):</strong> Automated vulnerability scanning — detects SQLi, XSS, CSRF, insecure headers, etc.</li>
+          <li><strong>Intruder:</strong> Automated attack tool for fuzzing, brute-force, and parameter manipulation.</li>
+          <li><strong>Decoder:</strong> Encode/decode Base64, URL encoding, HTML entities useful when analysing obfuscated payloads.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">70</span><span class="q-text">How have you used Nmap? Give example commands.<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Nmap is a network discovery and security auditing tool. I used it to discover open ports and running services across target hosts during assessments.</p>
+        <ul>
+          <li><code>nmap 192.168.1.0/24</code> — discover all hosts on the subnet</li>
+          <li><code>nmap -sV -p- target_ip</code> — scan all 65535 ports and detect service versions</li>
+          <li><code>nmap -sC -sV target_ip</code> — run default scripts + version detection</li>
+          <li><code>nmap -O target_ip</code> — OS fingerprinting</li>
+          <li><code>nmap -sU target_ip</code> — UDP port scan</li>
+          <li><code>nmap --script vuln target_ip</code> — run vulnerability detection scripts</li>
+        </ul>
+        <p>In my security assessment report I used Nmap output to map the attack surface and identify unexpectedly open ports for remediation.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">71</span><span class="q-text">What is BCrypt and why is it used for password hashing?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>BCrypt is a password hashing function designed to be computationally slow, making brute-force attacks expensive. Unlike fast hashes like MD5 or SHA1 (which can check billions of passwords per second on a GPU), BCrypt has a configurable cost factor — as hardware gets faster you increase the cost to keep cracking time constant.</p>
+        <p>BCrypt also automatically generates and stores a unique salt per password, so identical passwords have different hashes — defeating rainbow table attacks. In my Spring Boot project I used Spring Security's <code>BCryptPasswordEncoder</code> with cost factor 10 for all user passwords.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">72</span><span class="q-text">What security headers should every web server have?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>Strict-Transport-Security (HSTS):</strong> Forces HTTPS — browser refuses to load the site over HTTP. Prevents downgrade attacks.</li>
+          <li><strong>Content-Security-Policy (CSP):</strong> Restricts which sources of scripts, styles, and images are allowed. Mitigates XSS.</li>
+          <li><strong>X-Frame-Options: DENY</strong> — prevents the page from being loaded in an iframe. Stops clickjacking attacks.</li>
+          <li><strong>X-Content-Type-Options: nosniff</strong> — prevents browsers from MIME-sniffing a response away from the declared Content-Type.</li>
+          <li><strong>Referrer-Policy:</strong> Controls how much referrer info is sent with requests.</li>
+        </ul>
+        <p>I configured all of these in my Spring Boot application via Spring Security's headers configuration.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">73</span><span class="q-text">What is a penetration test methodology? What phases did you follow?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Standard pen test phases: <strong>Reconnaissance</strong> — passive information gathering (OSINT, DNS enum, Nmap scanning). <strong>Scanning & Enumeration</strong> — active scanning with Nmap, Nessus for vulnerability detection, identifying open ports, service versions, OS info. <strong>Exploitation</strong> — attempting to exploit discovered vulnerabilities. <strong>Post-exploitation</strong> — determining impact if access was gained. <strong>Reporting</strong> — documenting findings with severity ratings (Critical/High/Medium/Low), evidence, and remediation recommendations.</p>
+        <p>During my trainee work I followed this methodology across web applications and network infrastructure, and delivered a formal security assessment report with remediation recommendations.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">74</span><span class="q-text">What is Nessus and how does it differ from Nmap?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Both are used in security assessments, but with different focuses. <strong>Nmap</strong> is a port and network scanner — it tells you which ports are open, what services are running, and can run scripted checks. It's flexible and general-purpose.</p>
+        <p><strong>Nessus</strong> is a dedicated vulnerability scanner — it takes the service information further, checking against a database of known CVEs and misconfigurations. It provides detailed vulnerability reports with CVSS scores, affected systems, and remediation guidance. I used Nessus in my trainee period to generate comprehensive vulnerability reports across the network infrastructure, then used the Nessus output as the foundation for my formal security assessment report.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">75</span><span class="q-text">What is the principle of least privilege and where have you applied it?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>The principle of least privilege states that every user, process, or system component should have only the minimum permissions it needs to perform its function. This limits the damage if a component is compromised.</p>
+        <p>I applied it in multiple layers: <strong>Linux:</strong> service accounts for Nginx and the app run with non-root users with permissions only to their own directories. <strong>Application RBAC:</strong> in my Spring Boot project, users have only the roles required for their function — an "officer" role can't access admin endpoints. <strong>Database:</strong> the application's DB user has SELECT/INSERT/UPDATE/DELETE on its own schema, not CREATE/DROP or access to other schemas. <strong>Kubernetes:</strong> service accounts have only the API permissions they need.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== CLOUD ======================== -->
+  <div class="cat-section" id="cat-cloud" data-cat="cloud">
+    <div class="cat-header">
+      <span class="cat-badge badge-cloud">Cloud</span>
+      <span class="cat-title">Cloud &amp; Hosting</span>
+      <span class="cat-count">6 questions</span>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">76</span><span class="q-text">What is your AWS experience? What core services do you know?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>I have foundational AWS knowledge — I've worked through core services conceptually and have hands-on practice on the free tier. Key services I understand:</p>
+        <ul>
+          <li><strong>EC2:</strong> Virtual machines. Choosing instance types, setting up security groups (firewall rules at the VM level), EBS volumes for storage, AMIs for snapshots/deployment.</li>
+          <li><strong>VPC:</strong> Virtual Private Cloud — private network in AWS with public/private subnets, internet gateways, NAT gateways, route tables, and security groups/NACLs.</li>
+          <li><strong>Route 53:</strong> DNS service — managing A, CNAME, and other records, health checks, routing policies.</li>
+          <li><strong>S3:</strong> Object storage — hosting static assets, backups, log archiving.</li>
+          <li><strong>IAM:</strong> Identity and access management — users, roles, policies, principle of least privilege.</li>
+        </ul>
+        <p>My strongest foundation is in the Linux/networking/Kubernetes layer which transfers directly to AWS — EC2 is a Linux VM, VPC is just networking, EKS is managed Kubernetes.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">77</span><span class="q-text">What is WHM and cPanel and how are they used?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><strong>cPanel</strong> is an end-user hosting control panel — it lets you manage websites, email accounts, databases, file manager, DNS zones, and SSL certificates through a GUI. It abstracts command-line server management for non-technical users.</p>
+        <p><strong>WHM (Web Host Manager)</strong> sits above cPanel — it's the server admin's interface. From WHM you create cPanel accounts for clients, manage server-wide settings like Apache/Nginx config, set resource limits per account, install SSL certificates, manage DNS zones, and monitor server health.</p>
+        <p>While I haven't worked directly with WHM/cPanel, my experience configuring Nginx, Apache, DNS zones, and SSL manually on Linux gives me a strong foundation to work with these tools quickly, since they're GUIs over the same underlying systems I've configured by hand.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">78</span><span class="q-text">What is a VPS and how is it different from dedicated hosting and shared hosting?<span class="priority-tag p-low">Possible</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>Shared hosting:</strong> Many websites on one server, sharing all resources — CPU, RAM, disk. Cheapest, least control, performance affected by other tenants.</li>
+          <li><strong>VPS (Virtual Private Server):</strong> A virtual machine with dedicated resource allocation on a shared physical server. You get root access, can install any software, configure the OS fully. Resources are guaranteed. Best value for most production workloads.</li>
+          <li><strong>Dedicated server:</strong> You own the entire physical server. Maximum performance, isolation, and control. Most expensive. Used for high-traffic or compliance-sensitive workloads.</li>
+        </ul>
+        <p>BA's infrastructure likely uses VPS and dedicated servers for client deployments — the JD specifically mentions configuring and managing VPS.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">79</span><span class="q-text">How do you configure and manage SSL certificates on a VPS?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Two main approaches: <strong>Let's Encrypt (free):</strong> Install Certbot, run <code>certbot --nginx -d domain.com</code>. It handles domain validation (ACME challenge), downloads the cert, and edits Nginx config. Auto-renews every 90 days. <strong>Paid CA certificate:</strong> Generate a CSR (Certificate Signing Request) with <code>openssl req -new -key private.key -out cert.csr</code>, submit to a CA (DigiCert, Sectigo), receive the cert bundle, install it in Nginx/Apache with the <code>ssl_certificate</code> and <code>ssl_certificate_key</code> directives.</p>
+        <p>Always check cert expiry: <code>openssl s_client -connect domain.com:443 | openssl x509 -noout -dates</code>. Expired certificates are a common cause of production outages.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">80</span><span class="q-text">How do you set up a mail server? What protocols are involved?<span class="priority-tag p-low">Possible</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Protocols involved: <strong>SMTP (port 25/587)</strong> — sending mail. <strong>IMAP (port 993)</strong> — receiving and managing mail with sync. <strong>POP3 (port 995)</strong> — download-and-delete mail retrieval.</p>
+        <p>A typical Linux mail server stack: <strong>Postfix</strong> (MTA — handles sending/receiving SMTP), <strong>Dovecot</strong> (IMAP/POP3 server for retrieval), <strong>SpamAssassin</strong> (spam filtering). DNS records critical for mail: <strong>MX record</strong> (points to mail server), <strong>SPF record</strong> (authorises which IPs can send for the domain), <strong>DKIM</strong> (cryptographic signature on outgoing emails), <strong>DMARC</strong> (policy for handling failed SPF/DKIM checks). Without SPF/DKIM, emails from your server will likely land in spam.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">81</span><span class="q-text">What is an AWS Security Group vs a Network ACL?<span class="priority-tag p-low">Possible</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><strong>Security Group:</strong> Stateful firewall at the instance level. Rules are allow-only (no explicit deny needed — everything not allowed is denied). Stateful means if you allow inbound port 80, the outbound response is automatically allowed. Applied per EC2 instance.</p>
+        <p><strong>Network ACL (NACL):</strong> Stateless firewall at the subnet level. You must explicitly allow both inbound and outbound rules (since it's stateless — it doesn't track connection state). Evaluated in rule number order. Acts as an additional layer — traffic hits the NACL first, then the Security Group.</p>
+        <p>Best practice: use Security Groups as your primary control (simpler, stateful), use NACLs for subnet-level blocking of specific IP ranges.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== DATABASES ======================== -->
+  <div class="cat-section" id="cat-db" data-cat="db">
+    <div class="cat-header">
+      <span class="cat-badge badge-db">Database</span>
+      <span class="cat-title">Databases</span>
+      <span class="cat-count">5 questions</span>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">82</span><span class="q-text">What is the difference between MySQL and PostgreSQL?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><strong>MySQL:</strong> Widely used, simpler, faster for read-heavy workloads, excellent for web applications. Default in LAMP stacks. Simpler replication setup. Some SQL standard deviations. Owned by Oracle.</p>
+        <p><strong>PostgreSQL:</strong> More feature-rich and strictly SQL-standard compliant. Better for complex queries, JSON/JSONB support, full-text search, advanced indexing (partial, expression indexes), and write-heavy OLAP workloads. Better ACID compliance and more advanced transaction handling. Open source, community-driven.</p>
+        <p>I've used both: MySQL for web apps, PostgreSQL for my Spring Boot incident tracking system where I needed robust transaction handling and JPA integration.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">83</span><span class="q-text">Write a SQL query to find the top 5 users who have submitted the most incidents.<span class="priority-tag p-low">Possible</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><code>SELECT u.username, COUNT(i.id) AS incident_count FROM users u JOIN incidents i ON u.id = i.user_id GROUP BY u.id, u.username ORDER BY incident_count DESC LIMIT 5;</code></p>
+        <p>Key concepts used: <code>JOIN</code> to combine tables, <code>GROUP BY</code> to aggregate per user, <code>COUNT</code> aggregate function, <code>ORDER BY DESC</code> to sort highest first, <code>LIMIT</code> to get top 5.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">84</span><span class="q-text">How do you back up and restore a MySQL/PostgreSQL database?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><strong>MySQL backup:</strong> <code>mysqldump -u root -p mydb > backup.sql</code> exports the schema and data as SQL. Restore: <code>mysql -u root -p mydb < backup.sql</code>. For automated daily backups, put in a cron job.</p>
+        <p><strong>PostgreSQL backup:</strong> <code>pg_dump -U postgres mydb > backup.sql</code>. Restore: <code>psql -U postgres mydb < backup.sql</code>. For binary format (faster, parallel): <code>pg_dump -Fc mydb > backup.dump</code>, restore with <code>pg_restore</code>.</p>
+        <p>Always store backups off-server (S3, remote storage). Test your restores periodically — an untested backup is not a backup.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">85</span><span class="q-text">What is database indexing and when should you add one?<span class="priority-tag p-low">Possible</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>An index is a data structure (typically a B-tree) that speeds up SELECT queries on specific columns by allowing the database to find rows without a full table scan. Trade-off: indexes take storage and slow down INSERT/UPDATE/DELETE since the index must also be updated.</p>
+        <p>Add an index when: a column appears frequently in WHERE clauses, JOIN conditions, or ORDER BY, and query performance is too slow. Primary keys and unique constraints create indexes automatically. Don't index every column — analyse with <code>EXPLAIN ANALYZE</code> in PostgreSQL to see where full table scans are occurring.</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">86</span><span class="q-text">How do you secure a MySQL/PostgreSQL installation in production?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <ul>
+          <li>Run <code>mysql_secure_installation</code> (MySQL) — removes anonymous users, test databases, disables remote root login</li>
+          <li>Bind the database to localhost only: <code>bind-address = 127.0.0.1</code> in MySQL config — prevents external connections</li>
+          <li>Create separate DB users per application with only the permissions they need (least privilege)</li>
+          <li>Never use the root user for application connections</li>
+          <li>Use strong, unique passwords and store them in environment variables or secrets (not in code)</li>
+          <li>Keep the database version updated to patch known CVEs</li>
+          <li>Enable and monitor audit logging for sensitive data access</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== BEHAVIORAL ======================== -->
+  <div class="cat-section" id="cat-beh" data-cat="beh">
+    <div class="cat-header">
+      <span class="cat-badge badge-intro">Behavioral</span>
+      <span class="cat-title">Behavioral &amp; Situational</span>
+      <span class="cat-count">9 questions</span>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">87</span><span class="q-text">Tell me about a time you made a mistake that affected production. What happened?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>If you have a real example, use it. If not, frame a training environment incident honestly. Example: "During my trainee period, I updated an Nginx config and ran <code>nginx -t</code> — it passed — then reloaded. But the site went down because I had a typo in the upstream address that the syntax check didn't catch. I immediately checked the error logs, found the misconfigured address, corrected it, and reloaded within about 3 minutes. What I took away: syntax checks don't validate logic. I now always test the upstream is reachable before reloading, and I double-check IP addresses and ports explicitly."</p>
+        <div class="tip-block"><strong>Key:</strong> Show the mistake, show your response, show what you learned. Never claim you've never made a mistake.</div>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">88</span><span class="q-text">How do you prioritise when you have multiple urgent tasks at once?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>"I assess impact and reversibility. A production system that's down for clients takes absolute priority over anything else — no one cares about a documentation update during an outage. Within competing urgent tasks, I ask: what's the blast radius if this fails? What's the fastest mitigation even if it's not the perfect fix?</p>
+        <p>Concretely, I communicate immediately — I tell my supervisor what's happening and what I'm prioritising, so there are no surprises. I tackle the highest-impact item first, get it to a stable state, then move to the next. I learned this rhythm during my trainee period where sometimes CI/CD failures and security assessment deadlines overlapped."</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">89</span><span class="q-text">Describe a time you had to learn a new technology quickly to deliver something.<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>"When I was tasked with implementing the GitOps workflow with ArgoCD during my trainee period, I hadn't used ArgoCD before. I had maybe a week. I started with the official docs and the getting-started guide to understand the core concepts, then installed it on our cluster and connected it to a test repo. The first sync failed because the Kubernetes YAML had a namespace mismatch — I traced it through ArgoCD's sync logs, fixed it, and then built the full integration with Jenkins updating the image tags. I find that the fastest way to learn a new tool is to get it running on something real as quickly as possible, then let problems teach me the gaps."</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">90</span><span class="q-text">How do you handle a disagreement with a senior team member about a technical approach?<span class="priority-tag p-low">Possible</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>"I first make sure I understand their reasoning — there's usually context I'm missing. Then I present my perspective with data or evidence, not just opinion. If after that discussion we still disagree, I defer to the senior engineer for now but document my reasoning. If the outcome proves my concern was right, I bring it up constructively — 'I'd like to discuss what happened so we can avoid it next time' — not as 'I told you so.' I think healthy technical disagreement is valuable, but it needs to be evidence-based and respectful."</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">91</span><span class="q-text">Tell me about the security assessment report you produced. What was the most critical finding?<span class="priority-tag p-high">Very Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>"During my trainee period I conducted a security assessment across web applications and network infrastructure using Burp Suite, Nessus, and Nmap. The report covered identified vulnerabilities with CVSS severity scores, evidence (screenshots, payloads), affected components, and specific remediation steps. [Describe your actual most critical finding here — e.g. an unpatched service with a known CVE, an exposed admin port, or a missing authentication on an endpoint.] The report format followed a structure of: Executive Summary → Scope → Methodology → Findings (Critical/High/Medium/Low) → Remediation Roadmap."</p>
+        <div class="warn-block"><strong>Prepare:</strong> Think of the most specific finding from your assessment. "I found X, which could allow Y, mitigated by Z" is far more impressive than a vague answer.</div>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">92</span><span class="q-text">What would you do in your first 30 days on the job?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>"Since I already know the stack from my trainee period, my first two weeks would focus on understanding current pain points and ongoing tickets — what's broken, what's being watched, what's on the roadmap. I'd audit the current deployment pipeline and documentation to see what's undocumented or outdated. By day 30 I'd want to have independently resolved at least one real issue — not just shadowed it — and to have a clear picture of where I can add the most value in month 2."</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">93</span><span class="q-text">Why did your trainee period end? Are you comfortable working here again?<span class="priority-tag p-high">Certain (sensitive)</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Answer honestly and professionally. Example: "My trainee contract was a fixed 3-month engagement, Oct 2025 to Jan 2026 — it was designed as a training programme, not a permanent placement. I left on good terms and the experience gave me clear confirmation that BA's work is the kind I want to do long-term. That's exactly why I'm applying for this permanent role — not because I have to, but because I want to continue what I started here."</p>
+        <div class="tip-block"><strong>Tip:</strong> Be confident and honest. They know you left. The question is really: did you leave on good terms and do you genuinely want to be here?</div>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">94</span><span class="q-text">How do you stay updated with cybersecurity and DevOps trends?<span class="priority-tag p-med">Likely</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>"I follow a few key sources regularly: the CISA advisories and CVE feed for security vulnerabilities, the Kubernetes blog and release notes for DevOps, and communities like StackOverflow, Reddit's r/devops, and GitHub trending repos. I also read the OWASP project documentation actively — not just the Top 10 but the testing guides. For deeper learning I work through hands-on labs. I also find that building and breaking my own systems — like pen-testing my own Spring Boot app — teaches me more than any course."</p>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggle(this)">
+      <div class="qa-question"><span class="q-num">95</span><span class="q-text">Describe your FloodAlart project and what you'd do differently.<span class="priority-tag p-low">Possible</span></span><span class="q-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>"FloodAlart was a team project to classify flooded vs non-flooded images using deep learning. I led the team and we trained multiple architectures — ResNet152v2, DenseNet121, MobileNetV2, ViT/B16, and ViT/L16 — achieving 97% accuracy across all variants. What I'd do differently: I'd invest more time in the data pipeline and augmentation strategies upfront, rather than tuning model architectures. We had good accuracy, but our inference latency wasn't optimised for deployment — I'd also containerise the model server from day one and benchmark it under load to ensure it's production-ready, not just accurate in a notebook."</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+<script>
+let currentCat = 'all';
+let openCount = 0;
+
+function toggle(card) {
+  const wasOpen = card.classList.contains('open');
+  card.classList.toggle('open');
+  if (!wasOpen) {
+    openCount++;
+    document.getElementById('answered-count').textContent = openCount;
+  }
+}
+
+function showCat(cat) {
+  currentCat = cat;
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('searchBox').value = '';
+  const sections = document.querySelectorAll('.cat-section');
+  sections.forEach(s => {
+    if (cat === 'all' || s.dataset.cat === cat) {
+      s.classList.add('visible');
+    } else {
+      s.classList.remove('visible');
+    }
+  });
+  document.getElementById('noResults').style.display = 'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function searchQA() {
+  const query = document.getElementById('searchBox').value.toLowerCase().trim();
+  const sections = document.querySelectorAll('.cat-section');
+  let totalVisible = 0;
+  if (!query) {
+    sections.forEach(s => {
+      if (currentCat === 'all' || s.dataset.cat === currentCat) {
+        s.classList.add('visible');
+        s.querySelectorAll('.qa-card').forEach(c => c.style.display = '');
+      }
+    });
+    document.getElementById('noResults').style.display = 'none';
+    return;
+  }
+  sections.forEach(s => {
+    if (currentCat !== 'all' && s.dataset.cat !== currentCat) {
+      s.classList.remove('visible');
+      return;
+    }
+    let sectionVisible = 0;
+    s.querySelectorAll('.qa-card').forEach(card => {
+      const text = card.textContent.toLowerCase();
+      if (text.includes(query)) {
+        card.style.display = '';
+        sectionVisible++;
+        totalVisible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    s.classList.toggle('visible', sectionVisible > 0);
+  });
+  document.getElementById('noResults').style.display = totalVisible === 0 ? 'block' : 'none';
+}
+
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTopBtn');
+  btn.classList.toggle('show', window.scrollY > 400);
+});
+</script>
+</body>
+</html>
